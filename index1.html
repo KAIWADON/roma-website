@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Does Zeshima Love Me?</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      max-width: 90%;
+      width: 400px;
+    }
+
+    .gif-container img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      color: #555;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .yes-btn {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .no-btn {
+      background-color: #dc3545;
+      color: white;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    button:hover:not(:disabled) {
+      transform: scale(1.1);
+    }
+
+    #notification {
+      font-size: 1.3rem;
+      color: #28a745;
+      font-weight: bold;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    #notification.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+
+      button {
+        padding: 12px 24px;
+        font-size: 0.9rem;
+      }
+
+      .gif-container img {
+        max-width: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="gif-container">
+      <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExeXdiNmFjbDIzY3VsZ2g2cHd3aTk0Y2gzYjVlOG1qNnpndGNraWJ4bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/mRvzQIDr0gHCz82SV0/giphy.gif" alt="Cute couple bears" />
+    </div>
+    <h1>Does Zeshima love me?</h1>
+    <p>I am all yours</p>
+    <div class="buttons">
+      <button class="yes-btn" onclick="handleClick('yes')">Yes</button>
+      <button class="no-btn" disabled>No</button>
+    </div>
+    <div id="notification"></div>
+  </div>
+
+  <script>
+    function handleClick(answer) {
+      if (answer === 'yes') {
+        const notification = document.getElementById('notification');
+        notification.textContent = "Zephyr loves youu too";
+        notification.classList.add('show');
+      }
+    }
+  </script>
+</body>
+</html>
